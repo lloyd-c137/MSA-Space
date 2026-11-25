@@ -1,0 +1,371 @@
+{
+ "upstream": "lloyd-c137/moonshot-csgo",
+ "commit": "f2369f50c47612d5ebebd4186f4e0e31951ff84e",
+ "copied": "2026-11-25",
+ "files": [
+  {
+   "path": "eslint.config.mjs",
+   "sha256": "2491f49df98077cddcccfa72219170fe3e77f917484652d920dc677a5b685710"
+  },
+  {
+   "path": "prettier.config.mjs",
+   "sha256": "9f7f79eefa579ffa871cc5ae68d0b833c6982c2bc9fe05b7fba89b497a64e188"
+  },
+  {
+   "path": "public/ammo/LICENSE",
+   "sha256": "c31332f4670d02c475fca0dde6a48b46333a78eb83594195f010d0c6caebdd11"
+  },
+  {
+   "path": "public/ammo/SOURCE.md",
+   "sha256": "12a8df21234a1d97bc8872697db4bf1198216a06cd198dd78da2d8b606e87dc7"
+  },
+  {
+   "path": "public/ammo/ammo.js",
+   "sha256": "ef166d1315bc4a6441a8de341ecdf6ac4e7d69055caec65c523ed1a4e8e19b15"
+  },
+  {
+   "path": "public/ammo/ammo.wasm.js",
+   "sha256": "5645b5a0c4f03be9d9d1ae604ffacd5e5e525310cfd1d0ed27474cdd1f34aab0"
+  },
+  {
+   "path": "public/ammo/ammo.wasm.wasm",
+   "sha256": "a61b504d4a6ce6bb93bd843e0f61edb8115e7317f1b3462247031a83ddb25d09"
+  },
+  {
+   "path": "public/assets/branding/moonshot-mark.png",
+   "sha256": "60f9ef1aecaf3dd4a422c0b4de331ffe970ba04304bdb1e8e246043794a14129"
+  },
+  {
+   "path": "public/assets/campus/MAC_Campus_FF01.glb",
+   "sha256": "2580173bb23c56961c033f4eafeb01dfd4eec047d5ebd2bee8fc9bf16c9a57a4"
+  },
+  {
+   "path": "public/assets/campus/MAC_Campus_FF01.glb.gz",
+   "sha256": "8079270d901b1070fa096780c555e7eb291f580ce7e59363e39cf266c70b4935"
+  },
+  {
+   "path": "public/assets/campus/derived/ceiling-mask.png",
+   "sha256": "2ed90ad9c8c72bdee9bafd980063f86516c7512747cd97c1b09fb9c61d673400"
+  },
+  {
+   "path": "public/assets/campus/derived/manifest.json",
+   "sha256": "e22891f04ebe524b67f08b2291a000227e87a037beef7ba5dcdd30f01fcd27ee"
+  },
+  {
+   "path": "public/assets/campus/derived/minimap.png",
+   "sha256": "291787f7803fce7619ef5bbf0de97665da4b7ef6c5639b26516fccfb75ef47d8"
+  },
+  {
+   "path": "public/assets/campus/derived/murals.json",
+   "sha256": "46d1db386476866f93077ca5d35b20922ff2dabe356e9dca7212f49a2c19c03b"
+  },
+  {
+   "path": "public/assets/campus/derived/world.json",
+   "sha256": "8380a6af0fd0260cf05118cd736065f6e2ed00d976051c724eef9ae27467dcaf"
+  },
+  {
+   "path": "public/assets/campus/manifest.json",
+   "sha256": "a40a0eaa595a706d0b1bb2d93407280f73a40a6cbb5a7d4b33bf7185795201c8"
+  },
+  {
+   "path": "public/assets/campus/murals/f01-north-gate.webp",
+   "sha256": "06619207ecc28dc72a572f19090269d7eeeff230a96151071eb5e66abf3ad0c1"
+  },
+  {
+   "path": "public/assets/campus/murals/f02-self-caring.webp",
+   "sha256": "793cd102778416ffdeca9b8f9c88348c0765e0020c459dde4baa007a45d66797"
+  },
+  {
+   "path": "public/assets/campus/murals/f03-s308-s309.webp",
+   "sha256": "e4e2ecab0ad487779aa4172e11b8cacefd7b498b50253c98a5b67666c4b294d3"
+  },
+  {
+   "path": "public/assets/campus/murals/f05-imagination.webp",
+   "sha256": "2714a2abb7a53d0c186ff5d4971bbc4b7aecde0b9ea7f0ef6b459350253ba353"
+  },
+  {
+   "path": "public/assets/campus/murals/f06-s406.webp",
+   "sha256": "c5ddadd3e69b8f0a0618015220fef0a41f12da85c2a6912895c66d2472a00a3d"
+  },
+  {
+   "path": "public/assets/campus/murals/f07-s100.webp",
+   "sha256": "6e6f1e77501940345178e6f91bdd92d11259a6e8549f8f34005e80e228e983fe"
+  },
+  {
+   "path": "public/assets/campus/murals/f08-restrooms.webp",
+   "sha256": "35885595c81d663dac3e18fff30565de5ee5c95a980df0712bd3fe8e84115339"
+  },
+  {
+   "path": "public/assets/campus/murals/f12-lighting-room.webp",
+   "sha256": "85c3b3ab4963b29715f75ce235fbbf84553a258897f78d37e8365ccbb3cb702e"
+  },
+  {
+   "path": "public/assets/campus/murals/images.json",
+   "sha256": "eba664e79870f6d1e20a04beba28b36fb28128a72f280f9eeba33a1b718ccbea"
+  },
+  {
+   "path": "public/assets/campus/murals/l4-door.webp",
+   "sha256": "26dbd857cb1762e0fd9398b87132c5aeb63212bbad32375d0b814b63f669538f"
+  },
+  {
+   "path": "public/assets/campus/murals/l4-left.webp",
+   "sha256": "ac5bef71144541e38c0322bdcf95f2119aef3db8f4b604383779f12d518ca4e8"
+  },
+  {
+   "path": "public/assets/campus/murals/l4-right.webp",
+   "sha256": "f4f016c8b8ba91374424b22cc5fbb23b2ba12157a9e14da79d412f97907e009b"
+  },
+  {
+   "path": "public/assets/campus/rooms.json",
+   "sha256": "668f57c9ca4877daace2966ee7745b2f83a126629b3a71d51d9cb2087553ae85"
+  },
+  {
+   "path": "src/app/storage.ts",
+   "sha256": "fe61cb430e3f27b839aeb5c7c5760639bb3052213c50523d36e19d2eac459179"
+  },
+  {
+   "path": "src/config/bounce.ts",
+   "sha256": "a892f2d10fe0ae4720703503e085573174fafd3b090840643806deebda4e993a"
+  },
+  {
+   "path": "src/config/gameplay.ts",
+   "sha256": "edbb6ca7b88807ef48c90ae74e2a274a5567f2b2f8fa5d63f404bbb054b08c5b"
+  },
+  {
+   "path": "src/config/presentation.ts",
+   "sha256": "cb46698d223a014e44c7d2dd1c7393d25df976d406627e82e89d8974c154c95d"
+  },
+  {
+   "path": "src/config/roomNaming.ts",
+   "sha256": "0669d2b1feec3c3b5dfc9873dfd966ad92518d09fd1d6db642976b23a396e5f6"
+  },
+  {
+   "path": "src/config/wallMurals.ts",
+   "sha256": "47e9a98a7f88f01020603c49d638a9fef446560e52c079b17d40df1ab78bccf5"
+  },
+  {
+   "path": "src/input/InputManager.ts",
+   "sha256": "a3cd080a454421630f346bb4116d5863b3887ac960c2bd9af610574ae2231dab"
+  },
+  {
+   "path": "src/input/actions.ts",
+   "sha256": "5cb32f4f4a6dca1e43bccedbd7a0c9d96101b872e573688c368a857e74d69b64"
+  },
+  {
+   "path": "src/input/controllerAdapter.ts",
+   "sha256": "aa630ed6e5af1f1cca2328ba035e101fe78ccff9f695381b94bad626c1068eda"
+  },
+  {
+   "path": "src/inspector.ts",
+   "sha256": "94e19962f89f3bafb1014e4d47689fa5615fb59ad90069a9f6bd766ac5b199f1"
+  },
+  {
+   "path": "src/physics/boundaryBarriers.ts",
+   "sha256": "907e7031681c73c5c4f0cb9293f2611b2c0d7b15c53b3fe4a54aed21eb4f3333"
+  },
+  {
+   "path": "src/physics/collisionWorld.ts",
+   "sha256": "67d9a135c4ffb19134e62dc9c01622d0e678c342c1073592b6de695df639b5a0"
+  },
+  {
+   "path": "src/player/crouch.ts",
+   "sha256": "cbf512c6daf3a4e68a496b3ba6083141ff8c1cdbfebcc5b7d007780a63d65d89"
+  },
+  {
+   "path": "src/player/playerController.ts",
+   "sha256": "fce63b37ed077bef0731df878f8767db7d6c1c633654548541e2bf0235996639"
+  },
+  {
+   "path": "src/player/stepAssist.ts",
+   "sha256": "21893513dcb0a59cadbb3d8151e73d0cb51a768b4a890038d0ef61c2c15a8d1a"
+  },
+  {
+   "path": "src/render/atmosphere.ts",
+   "sha256": "084768116f41c5322b95edf80945e5850068fee6424d39f89bc418bd2bc4bfbc"
+  },
+  {
+   "path": "src/render/meshBuilder.ts",
+   "sha256": "c49bc016195a48a1a88591d28e0c74d816e68d57d1fd05d21cdc7db85eed9fde"
+  },
+  {
+   "path": "src/render/shapes.ts",
+   "sha256": "77791fc159d2f11887abd290b334183d8ede4c2008bc4d5816bbac04c9d8f1b2"
+  },
+  {
+   "path": "src/render/sky.ts",
+   "sha256": "8a786ed284f85f19c2e7d18541835486cec31674012e24c7d02c0137e6f0affd"
+  },
+  {
+   "path": "src/render/textures.ts",
+   "sha256": "154f18acfd8211710c0269efedc66cebb1a9a4b163206b6fa7377535a27a2457"
+  },
+  {
+   "path": "src/scripts.d.ts",
+   "sha256": "12f69df9ab3a4b2662e5a567c5691c9dd9aa1ee3402c0d05ad049e023f2300f0"
+  },
+  {
+   "path": "src/ui/settings.ts",
+   "sha256": "6e590a5af5b5d24bac68b134f314ce7e788815a4fc6889923d8136919699b243"
+  },
+  {
+   "path": "src/vite-env.d.ts",
+   "sha256": "d3b8f393b31ace542ec30ff097f74ec81270e57ef5dde9798cfff9db8395f12e"
+  },
+  {
+   "path": "src/world/archetypeFurniture.ts",
+   "sha256": "8d94ca8cb84d50f23c083a75391f6f3d63cb5a3a5c744fe5a20d72d11ff7c363"
+  },
+  {
+   "path": "src/world/arenaAccess.ts",
+   "sha256": "c963cabe22e8a28ce70dfc3b70013c35141b549365e1c4e03be801667157de11"
+  },
+  {
+   "path": "src/world/authoredRoom.ts",
+   "sha256": "5e8abe26c25470f7767a9777a6ceabe302787ea7a6bcff72791f230acb962be1"
+  },
+  {
+   "path": "src/world/campusLoader.ts",
+   "sha256": "9ecb653d1f1a0d3499153b71f762e12057a66e099125f963439efc2f1a8c7214"
+  },
+  {
+   "path": "src/world/doorwayCutter.ts",
+   "sha256": "4b065cac2852f5a82af0067e4a5f1623c262e93a54a8820cfc763bd2e28bc082"
+  },
+  {
+   "path": "src/world/doorways.ts",
+   "sha256": "28f30fd67e1d58ae33da2fcd3d8bccc1edd36157d7bd7d9d50f9c4ea3aeb5945"
+  },
+  {
+   "path": "src/world/dressing.ts",
+   "sha256": "a2a07c976ed07bd68936def6e9830c2d7cc85df5fe95cb7745e3e135323a28ae"
+  },
+  {
+   "path": "src/world/exterior.ts",
+   "sha256": "72f960ce875b128444a8d3aebf0e397042446da13c54da48c380509ec3186d9c"
+  },
+  {
+   "path": "src/world/exteriorLayout.ts",
+   "sha256": "fd910da3ca3de90a7575357a7cb496e35f8181b1106d4c86eccd40dfa3edf7c3"
+  },
+  {
+   "path": "src/world/glbBytes.ts",
+   "sha256": "6c1fdd84f40586cf6009c4cbe0acb0c77cb8b38a73d4686f53e89e26f4b3bcad"
+  },
+  {
+   "path": "src/world/presentation.ts",
+   "sha256": "62458bdc601f508c25abed14735b71c642950252c5339302bacde12c2059241f"
+  },
+  {
+   "path": "src/world/restroomMirrors.ts",
+   "sha256": "07025d608209e131f4ffd9bffc5659f5b052e43cebe62a4f1261eb561a7effbd"
+  },
+  {
+   "path": "src/world/roomIndex.ts",
+   "sha256": "0b2d75e2b9b98d97668f2eac3adbf9832bcf118139b6654a5cd37340ebb25fc6"
+  },
+  {
+   "path": "src/world/roomNaming.ts",
+   "sha256": "90a4e7db76368d7ee75cab58e67942b8e788b6f725b9f49da25e6dfdfd7016a7"
+  },
+  {
+   "path": "src/world/rooms/index.ts",
+   "sha256": "d41c1ff15ce1c2d35ff44a7bf1bbf88ee2b8600cf99a2df8d30b18b577e5648f"
+  },
+  {
+   "path": "src/world/rooms/m104.ts",
+   "sha256": "939604af38df5d4d1fcb81155bb424451fef4aa0541023ce963f261b45f7449b"
+  },
+  {
+   "path": "src/world/signText.ts",
+   "sha256": "03781d62b8aabf8a824115764a05b03312792c8173c448516f285a32559407f9"
+  },
+  {
+   "path": "src/world/signage.ts",
+   "sha256": "78440e1290661b6e58f31b7d0d306864702fdcc75e278e602db9cc86f77d8375"
+  },
+  {
+   "path": "src/world/stadium.ts",
+   "sha256": "9930702cdd3826aa542dcf0773aeacdec26254ed8b9b546b3f6a0873bf347f9f"
+  },
+  {
+   "path": "src/world/stadiumLayout.ts",
+   "sha256": "a17cd9f91064dff71c538ecfbc9545b40163faa211b36fe0b26464efe7066d22"
+  },
+  {
+   "path": "src/world/wallMurals.ts",
+   "sha256": "4f7a32462a618789f7129e7ec9147c07948b554557a773439d6f16d84a45cd49"
+  },
+  {
+   "path": "test/arena-access.test.js",
+   "sha256": "f73a4ed2033ff2ba54e02235f93c65c8dab3571cf9619a206042eb33027c7a84"
+  },
+  {
+   "path": "test/authored-rooms.test.js",
+   "sha256": "2b9f3f2334290ecfe2183c096eca9887d3364c7e126f8f11ba9140afb240a03c"
+  },
+  {
+   "path": "test/boundary-barriers.test.js",
+   "sha256": "f9eff3df4c9c505532fbb727054c14e6fe7ab0f1ec30308d272cda3a110930a6"
+  },
+  {
+   "path": "test/campus-rooms.test.js",
+   "sha256": "f1c2aaaf0146a088ee1c41404c69208ff35a4de19af32ecced64b06d6a48f7f3"
+  },
+  {
+   "path": "test/controller-input.test.js",
+   "sha256": "d5f497d486d8b207e854a522d0ba1d364f28808d06a9f3bda2e1d3bad49ec3be"
+  },
+  {
+   "path": "test/crouch.test.js",
+   "sha256": "7bad45661dedfb749502ec3054ef660b7216934cb6be55010b6d92085dae15ea"
+  },
+  {
+   "path": "test/input-actions.test.js",
+   "sha256": "5ae6f8e650276dd25790378323f5b1c96879739ce4382d66463c98326a967618"
+  },
+  {
+   "path": "test/input-manager.test.js",
+   "sha256": "c1d647b77660fb96ba16bce798167cfccc7720206397e244913e581dae2b8592"
+  },
+  {
+   "path": "test/settings.test.js",
+   "sha256": "f7771b537cb0235438143c8e32e931a93cedacbf23be60eeefb5a92e4ffba839"
+  },
+  {
+   "path": "test/signage.test.js",
+   "sha256": "a684711e47760ea4c3fdf163c50609baee7e71c6395660004b8bad25fef2c4e5"
+  },
+  {
+   "path": "test/stadium.test.js",
+   "sha256": "c4a8549d3c0d0feb0384e1ea0ddcc4817ec5f98f84cff9e0f4d1124a525d0359"
+  },
+  {
+   "path": "test/wall-murals.test.js",
+   "sha256": "24fcd6f530a5917fc31380970af6c47f6fc993c01570bf0a1b849bf1a340c4c6"
+  },
+  {
+   "path": "tools/compressAssetsCli.ts",
+   "sha256": "05e3a4a274086e76f8b9665fc6543817a66fc829900d9cb62e9ef37f91fc454e"
+  },
+  {
+   "path": "tools/glb.ts",
+   "sha256": "7a6fd32bf4cf7c678adcdfb6c702892c8ba8557b9f3c82ea5b22f286bb7a20d2"
+  },
+  {
+   "path": "tools/navAudit.ts",
+   "sha256": "5a2f328fa669776e6ec3417772bf76e85daf4e172afa99327b86363510ef552b"
+  },
+  {
+   "path": "tools/patrolCli.ts",
+   "sha256": "93162308c8c72c5f857f5096271ee55c993a82d08424a044f7b71ef5e09f3efb"
+  },
+  {
+   "path": "tools/prepareMurals.py",
+   "sha256": "6eb039541b5599efbb9f3659cbb2b8fd756c7be567869456aa3dd3437d698abb"
+  },
+  {
+   "path": "tsconfig.json",
+   "sha256": "bdf19248671dcc82c2971d1e87719ef08c30e7a4382a1dd8c67d028cca6d7b36"
+  }
+ ]
+}

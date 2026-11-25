@@ -1,0 +1,57 @@
+{
+  "f01-north-gate": {
+    "width": 1600,
+    "height": 386,
+    "source": "022-e0ff01dd-9c1a-4309-8ce9-a697eae6fc6a.jpg"
+  },
+  "f02-self-caring": {
+    "width": 1600,
+    "height": 460,
+    "source": "021-91b67edb-dd25-452a-bebc-602d39749555.jpg"
+  },
+  "f03-s308-s309": {
+    "width": 1600,
+    "height": 374,
+    "source": "019-9f9c699a-2ac6-4ae5-9fea-86fb9c2b1fa9.jpg"
+  },
+  "f05-imagination": {
+    "width": 2048,
+    "height": 673,
+    "source": "1c173eae34794b5071511c5874d2fa98.png"
+  },
+  "f06-s406": {
+    "width": 2048,
+    "height": 552,
+    "source": "003-panel-s406.png"
+  },
+  "f07-s100": {
+    "width": 2048,
+    "height": 448,
+    "source": "002-panel-s100.png"
+  },
+  "f08-restrooms": {
+    "width": 2048,
+    "height": 556,
+    "source": "001-panel-bathroom.png"
+  },
+  "f12-lighting-room": {
+    "width": 2048,
+    "height": 695,
+    "source": "a3faf5f795922effdff9bdb64ff4e750.png"
+  },
+  "l4-left": {
+    "width": 920,
+    "height": 788,
+    "source": "004-panel-0-left.png"
+  },
+  "l4-door": {
+    "width": 708,
+    "height": 710,
+    "source": "006-panel-0-door.png"
+  },
+  "l4-right": {
+    "width": 838,
+    "height": 782,
+    "source": "005-panel-0-right.png"
+  }
+}
