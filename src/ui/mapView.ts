@@ -1,6 +1,6 @@
 // Floor-plan maps: the north-up dock that follows the visitor and the full-floor map (tap a space to pick it).
-// Both draw the derived minimap image, the remaining route, the destination and the visitor.
-import { MINIMAP_RESOLUTION, MINIMAP_URL, DERIVED_GRID } from '../config/presentation';
+// Styled in the warm cream & Moonshot orange palette to match the UI shell.
+import { DERIVED_GRID, MINIMAP_RESOLUTION, MINIMAP_URL } from '../config/presentation';
 import type { Destination } from '../tour/directory';
 import type { Point2 } from '../world/roomIndex';
 
@@ -14,6 +14,16 @@ export type MapState = {
 };
 
 const DOCK_METRES = 44;
+
+const PALETTE = {
+    canvas: '#f4efe6',
+    accent: '#e86a17',
+    accentCone: 'rgba(232, 106, 23, 0.42)',
+    accentConeFade: 'rgba(232, 106, 23, 0)',
+    ink: '#231d18',
+    pillBg: 'rgba(35, 29, 24, 0.88)',
+    paper: '#fffdf9'
+} as const;
 
 const sizeCanvas = (canvas: HTMLCanvasElement) => {
     const ratio = Math.min(window.devicePixelRatio || 1, 2);
@@ -45,11 +55,10 @@ export const createMapView = (dock: HTMLCanvasElement, full: HTMLCanvasElement) 
         const angle = Math.atan2(facing[1], facing[0]);
         g.save();
         g.translate(x, y);
-        // View cone.
         g.rotate(angle);
         const cone = g.createRadialGradient(0, 0, 0, 0, 0, size * 4.5);
-        cone.addColorStop(0, 'rgba(40, 150, 255, 0.45)');
-        cone.addColorStop(1, 'rgba(40, 150, 255, 0)');
+        cone.addColorStop(0, PALETTE.accentCone);
+        cone.addColorStop(1, PALETTE.accentConeFade);
         g.fillStyle = cone;
         g.beginPath();
         g.moveTo(0, 0);
@@ -58,13 +67,14 @@ export const createMapView = (dock: HTMLCanvasElement, full: HTMLCanvasElement) 
         g.fill();
         g.beginPath();
         g.arc(0, 0, size, 0, Math.PI * 2);
-        g.fillStyle = '#1e8bff';
-        g.strokeStyle = '#ffffff';
-        g.lineWidth = size * 0.45;
+        g.fillStyle = PALETTE.accent;
+        g.strokeStyle = PALETTE.paper;
+        g.lineWidth = size * 0.48;
         g.fill();
         g.stroke();
         g.restore();
     };
+
     const pin = (g: CanvasRenderingContext2D, x: number, y: number, size: number) => {
         g.save();
         g.translate(x, y);
@@ -73,17 +83,18 @@ export const createMapView = (dock: HTMLCanvasElement, full: HTMLCanvasElement) 
         g.bezierCurveTo(-size * 0.2, -size * 0.6, -size, -size * 1.1, -size, -size * 1.7);
         g.arc(0, -size * 1.7, size, Math.PI, 0);
         g.bezierCurveTo(size, -size * 1.1, size * 0.2, -size * 0.6, 0, 0);
-        g.fillStyle = '#ff7a1a';
-        g.strokeStyle = '#ffffff';
-        g.lineWidth = size * 0.3;
+        g.fillStyle = PALETTE.accent;
+        g.strokeStyle = PALETTE.paper;
+        g.lineWidth = size * 0.32;
         g.fill();
         g.stroke();
         g.beginPath();
         g.arc(0, -size * 1.7, size * 0.38, 0, Math.PI * 2);
-        g.fillStyle = '#ffffff';
+        g.fillStyle = PALETTE.paper;
         g.fill();
         g.restore();
     };
+
     const route = (g: CanvasRenderingContext2D, points: readonly Point2[], width: number) => {
         if (points.length < 2) return;
         g.save();
@@ -95,10 +106,10 @@ export const createMapView = (dock: HTMLCanvasElement, full: HTMLCanvasElement) 
             if (i) g.lineTo(x, y);
             else g.moveTo(x, y);
         });
-        g.strokeStyle = 'rgba(255,255,255,0.95)';
+        g.strokeStyle = 'rgba(255, 253, 249, 0.95)';
         g.lineWidth = width * 1.9;
         g.stroke();
-        g.strokeStyle = '#1e8bff';
+        g.strokeStyle = PALETTE.accent;
         g.lineWidth = width;
         g.stroke();
         g.restore();
@@ -110,10 +121,9 @@ export const createMapView = (dock: HTMLCanvasElement, full: HTMLCanvasElement) 
         const { width, height } = dock;
         g.setTransform(1, 0, 0, 1, 0, 0);
         g.clearRect(0, 0, width, height);
-        g.fillStyle = '#e9edf0';
+        g.fillStyle = PALETTE.canvas;
         g.fillRect(0, 0, width, height);
         if (!ready) return;
-        // Metres → canvas pixels, centred on the visitor.
         const scale = width / (DOCK_METRES / MINIMAP_RESOLUTION);
         const [px, py] = toPixel(state.position);
         g.setTransform(scale, 0, 0, scale, width / 2 - px * scale, height / 2 - py * scale);
@@ -134,27 +144,26 @@ export const createMapView = (dock: HTMLCanvasElement, full: HTMLCanvasElement) 
         g.setTransform(1, 0, 0, 1, 0, 0);
         g.clearRect(0, 0, width, height);
         if (!ready) return;
-        const scale = Math.min(width / image.width, height / image.height) * 0.96;
+        const scale = Math.min(width / image.width, height / image.height) * 0.94;
         const ox = (width - image.width * scale) / 2;
         const oy = (height - image.height * scale) / 2;
         fullTransform = { scale: scale / ratio, ox: ox / ratio, oy: oy / ratio };
         g.setTransform(scale, 0, 0, scale, ox, oy);
         g.drawImage(image, 0, 0);
         route(g, state.route, (4 * ratio) / scale);
-        // Labels for the highlighted spaces.
         g.font = `600 ${(11 * ratio) / scale}px "Noto Sans SC", system-ui, sans-serif`;
         g.textAlign = 'center';
         g.textBaseline = 'middle';
         for (const item of state.labels) {
             const [x, y] = toPixel(item.arrival);
             const text = item.name;
-            const w = g.measureText(text).width + (10 * ratio) / scale;
-            const h = (18 * ratio) / scale;
-            g.fillStyle = 'rgba(16, 32, 48, 0.82)';
+            const w = g.measureText(text).width + (12 * ratio) / scale;
+            const h = (19 * ratio) / scale;
+            g.fillStyle = PALETTE.pillBg;
             g.beginPath();
             g.roundRect(x - w / 2, y - h / 2, w, h, h / 2);
             g.fill();
-            g.fillStyle = '#ffffff';
+            g.fillStyle = PALETTE.paper;
             g.fillText(text, x, y + h * 0.04);
         }
         if (state.destination) {

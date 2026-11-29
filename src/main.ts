@@ -1,6 +1,7 @@
 // MSA Space: the FF-01 campus as a visitor tour. Reuses the game's world, physics and walking (see UPSTREAM.md) and
 // adds wayfinding, a directory, a guided tour, a bird's-eye view and touch-friendly controls. No game systems.
 import '@fontsource/noto-sans-sc/400.css';
+import '@fontsource/noto-sans-sc/500.css';
 import '@fontsource/noto-sans-sc/700.css';
 import './ui/style.css';
 
@@ -30,6 +31,8 @@ import { LABEL_ONLY_TRIGGER_RADIUS, PLAYER, SAFE_SPAWN } from './config/gameplay
 import { CEILING_MASK_URL, DERIVED_WORLD_URL } from './config/presentation';
 import { ROOM_NAMING } from './config/roomNaming';
 import { ARENA_ID, DEFAULT_TOUR, WALKING_SPEED } from './config/tour';
+import { fileToTextureDataUrl } from './dev/wallStorage';
+import { createWallTextureManager } from './dev/wallTextureManager';
 import { input } from './input/InputManager';
 import type { Route } from './nav/navGrid';
 import { loadNavGrid } from './nav/navGrid';
@@ -43,7 +46,7 @@ import { createOverview } from './tour/overview';
 import { createRouteView } from './tour/routeView';
 import { createWalker, yawToward } from './tour/walker';
 import { createMapView } from './ui/mapView';
-import type { TourView } from './ui/shell';
+import type { DevHandlers, TourAction, TourView } from './ui/shell';
 import { createShell, isTouch } from './ui/shell';
 import { buildAuthoredRoom } from './world/authoredRoom';
 import { CAMPUS_ASSET_URL, loadCampus } from './world/campusLoader';
@@ -123,14 +126,27 @@ const polylineLength = (points: readonly Point2[]) =>
 const boot = async () => {
     let navigateHandler: (destination: Destination, auto: boolean) => void = () => undefined;
     let teleportHandler: (destination: Destination) => void = () => undefined;
-    let startHandler: (mode: 'walk' | 'tour') => void = () => undefined;
-    let tourHandler: (action: 'next' | 'previous' | 'restart' | 'end' | 'auto') => void = () => undefined;
+    let startHandler: (mode: 'walk' | 'tour' | 'dev') => void = () => undefined;
+    let tourHandler: (action: TourAction, index?: number) => void = () => undefined;
     let toggleAutoHandler = () => undefined as void;
     let endRouteHandler = () => undefined as void;
     let toggleOverviewHandler = () => undefined as void;
     let mapPickHandler: (x: number, y: number) => void = () => undefined;
     let resumeHandler = () => undefined as void;
     let panelHandler: (open: boolean) => void = () => undefined;
+    let distanceHandler: (point: Point2) => number = () => NaN;
+    let devHandlers: DevHandlers = {
+        toggle: () => undefined,
+        upload: () => undefined,
+        update: () => undefined,
+        remove: () => undefined,
+        clearAll: () => undefined,
+        focusWall: () => undefined,
+        syncNow: () => undefined,
+        pullLatest: () => undefined,
+        setAutoSync: () => undefined,
+        setPushMode: () => undefined
+    };
     const shell = createShell({
         start: (mode) => startHandler(mode),
         resume: () => resumeHandler(),
@@ -140,8 +156,21 @@ const boot = async () => {
         endRoute: () => endRouteHandler(),
         toggleOverview: () => toggleOverviewHandler(),
         mapPick: (x, y) => mapPickHandler(x, y),
-        tour: (action) => tourHandler(action),
-        panelChanged: (open) => panelHandler(open)
+        tour: (action, index) => tourHandler(action, index),
+        panelChanged: (open) => panelHandler(open),
+        distanceTo: (point) => distanceHandler(point),
+        dev: {
+            toggle: () => devHandlers.toggle(),
+            upload: (wallId, file) => devHandlers.upload(wallId, file),
+            update: (wallId, patch) => devHandlers.update(wallId, patch),
+            remove: (wallId) => devHandlers.remove(wallId),
+            clearAll: () => devHandlers.clearAll(),
+            focusWall: (wallId) => devHandlers.focusWall(wallId),
+            syncNow: () => devHandlers.syncNow(),
+            pullLatest: () => devHandlers.pullLatest(),
+            setAutoSync: (enabled) => devHandlers.setAutoSync(enabled),
+            setPushMode: (mode) => devHandlers.setPushMode(mode)
+        }
     });
     try {
         shell.progress(0.04, '正在下载校园模型…');
@@ -220,6 +249,89 @@ const boot = async () => {
             ...authoredScenes.flatMap((scene) => scene.lights)
         ]);
 
+        // Developer Mode: click any wall face to upload and sync custom textures to GitHub.
+        let lastSelectedWall: string | null = null;
+        const wallTextures = createWallTextureManager(
+            app,
+            campus.root,
+            camera,
+            (state) => {
+                shell.setDevState(state);
+                if (state.enabled && state.selected && state.selected.id !== lastSelectedWall) {
+                    shell.openDev();
+                }
+                lastSelectedWall = state.selected?.id ?? null;
+            },
+            (msg) => shell.toast(msg)
+        );
+        devHandlers = {
+            toggle: () => {
+                const next = !wallTextures.enabled;
+                wallTextures.setEnabled(next);
+                if (next) {
+                    shell.openDev();
+                    shell.toast('开发者模式已开启：点击场景中任意墙面即可上传贴图');
+                } else {
+                    shell.closeAll();
+                    shell.toast('已退出开发者模式');
+                }
+            },
+            upload: (wallId, file) => {
+                void fileToTextureDataUrl(file)
+                    .then((dataUrl) =>
+                        wallTextures.uploadRecord(
+                            {
+                                wallId,
+                                imageUrl: dataUrl,
+                                fileName: file.name,
+                                fit: 'cover',
+                                tileScale: 2,
+                                flipX: false,
+                                updatedAt: Date.now()
+                            },
+                            dataUrl
+                        )
+                    )
+                    .then((ok) => {
+                        if (ok) shell.toast(`已为墙面 ${wallId} 应用贴图`);
+                    })
+                    .catch((err) => shell.toast(err instanceof Error ? err.message : '贴图上传失败'));
+            },
+            update: (wallId, patch) => {
+                void wallTextures.updateSettings(wallId, patch);
+            },
+            remove: (wallId) => {
+                void wallTextures.removeTexture(wallId).then(() => shell.toast(`已恢复墙面 ${wallId}`));
+            },
+            clearAll: () => {
+                void wallTextures.clearAll().then(() => shell.toast('已清空全部自定义墙面贴图'));
+            },
+            focusWall: (wallId) => {
+                const face = wallTextures.getFace(wallId);
+                if (!face) return;
+                wallTextures.selectWall(wallId);
+                if (overview.active) {
+                    overview.focus([face.center[0], face.center[2]], 32);
+                } else {
+                    const [cx, , cz] = face.center;
+                    const [nx, , nz] = face.normal;
+                    const sx = cx + nx * 2.4;
+                    const sz = cz + nz * 2.4;
+                    player.rigidbody!.teleport(sx, 0.92, sz, 0, 0, 0);
+                    player.rigidbody!.linearVelocity = Vec3.ZERO;
+                    setLook(player, -2, yawToward(-nx, -nz));
+                }
+            },
+            syncNow: () => {
+                void wallTextures.syncNow();
+            },
+            pullLatest: () => {
+                void wallTextures.pullLatest();
+            },
+            setAutoSync: (enabled) => wallTextures.setAutoSync(enabled),
+            setPushMode: (mode) => wallTextures.setPushMode(mode)
+        };
+
         shell.progress(0.92, '正在准备导航…');
         const { meta, grid } = await navReady;
         const directory = buildDirectory(namedRooms, meta.arrivals, arena);
@@ -261,6 +373,10 @@ const boot = async () => {
         const here = (): Point2 => {
             const p = player.getPosition();
             return [p.x, p.z];
+        };
+        distanceHandler = (point) => {
+            const [hx, hz] = here();
+            return Math.hypot(point[0] - hx, point[1] - hz);
         };
         const updateBar = () =>
             shell.route(
@@ -362,7 +478,7 @@ const boot = async () => {
             pushTour();
             if (go) navigate(tourStops[tour.index].item, tour.auto);
         };
-        tourHandler = (action) => {
+        tourHandler = (action, index) => {
             if (action === 'restart' || !tour) {
                 tour = {
                     stops: tourStops.map((entry) => entry.item),
@@ -373,6 +489,10 @@ const boot = async () => {
                     timer: 0
                 };
                 tourAt(0, true);
+                return;
+            }
+            if (action === 'jump' && index !== undefined) {
+                tourAt(index, true);
                 return;
             }
             if (action === 'end') {
@@ -496,6 +616,12 @@ const boot = async () => {
                 shell.showDestination(link);
                 return;
             }
+            if (mode === 'dev') {
+                wallTextures.setEnabled(true);
+                shell.openDev();
+                shell.toast('开发者模式已开启：点击场景中任意墙面即可上传贴图');
+                return;
+            }
             if (mode === 'tour') {
                 tourHandler('restart');
                 shell.openTour();
@@ -552,8 +678,8 @@ const boot = async () => {
             overview.update(deltaTime);
             atmosphere.update(deltaTime);
             lightPool.update(deltaTime, position);
-            routeView.update(deltaTime);
             const at: Point2 = [position.x, position.z];
+            routeView.update(deltaTime, at);
             tracker.update(at, deltaTime);
             if (destination && !arrived) {
                 if (Math.hypot(at[0] - destination.arrival[0], at[1] - destination.arrival[1]) < ARRIVED) arrive();
@@ -581,7 +707,7 @@ const boot = async () => {
             };
             maps.drawDock(mapState);
             if (shell.fullMapOpen) maps.drawFull(mapState);
-            shell.lockHint(started && !touch && !locked() && !overview.active && !shell.anyOpen);
+            shell.lockHint(started && !touch && !locked() && !overview.active && !wallTextures.enabled && !shell.anyOpen);
         });
 
         shell.progress(1, '准备就绪');

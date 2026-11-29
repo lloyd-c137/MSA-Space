@@ -1,0 +1,61 @@
+/* Design tokens for MSA Space — Warm Cream & Moonshot Orange architectural wayfinding theme. */
+:root {
+    /* Warm off-white / cream surfaces */
+    --bg-canvas: #f4efe6;
+    --surface: #fcf9f4;
+    --surface-elevated: #fffdf9;
+    --surface-subtle: #f2ebe0;
+    --surface-hover: #ebe2d4;
+    --surface-glass: rgba(252, 249, 244, 0.88);
+    --surface-glass-strong: rgba(252, 249, 244, 0.96);
+
+    /* Warm espresso inks */
+    --ink: #231d18;
+    --ink-secondary: #5e544b;
+    --ink-muted: #8c7f73;
+
+    /* Moonshot Orange accent */
+    --accent: #e86a17;
+    --accent-hover: #cf590d;
+    --accent-soft: rgba(232, 106, 23, 0.11);
+    --accent-soft-hover: rgba(232, 106, 23, 0.18);
+    --accent-border: rgba(232, 106, 23, 0.3);
+    --accent-glow: rgba(232, 106, 23, 0.24);
+    --accent-ink: #fffdf9;
+
+    /* Dark warm pill (for contrast overlays like toast / lock-hint) */
+    --dark-pill: rgba(35, 29, 24, 0.86);
+    --dark-pill-ink: #fcf9f4;
+
+    /* Borders & shadows */
+    --line: rgba(35, 29, 24, 0.09);
+    --line-strong: rgba(35, 29, 24, 0.16);
+    --shadow-sm: 0 2px 8px rgba(35, 25, 16, 0.06);
+    --shadow-md: 0 12px 32px rgba(35, 25, 16, 0.11), 0 2px 6px rgba(35, 25, 16, 0.05);
+    --shadow-lg: 0 24px 60px rgba(35, 25, 16, 0.16), 0 4px 14px rgba(35, 25, 16, 0.06);
+
+    /* 3-tier radii + pill */
+    --r-sm: 8px;
+    --r-md: 14px;
+    --r-lg: 22px;
+    --r-pill: 999px;
+
+    /* Motion */
+    --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+    --dur-fast: 160ms;
+    --dur-med: 240ms;
+
+    /* Layout */
+    --safe-top: env(safe-area-inset-top, 0px);
+    --safe-bottom: env(safe-area-inset-bottom, 0px);
+    --drawer-w: 360px;
+
+    font-family:
+        'Noto Sans SC',
+        system-ui,
+        -apple-system,
+        'PingFang SC',
+        'Microsoft YaHei',
+        sans-serif;
+    color: var(--ink);
+}

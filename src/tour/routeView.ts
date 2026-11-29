@@ -105,7 +105,7 @@ const glowMaterial = (name: string, texture: Texture, colour: Color, additive: b
 export const createRouteView = (app: AppBase) => {
     const root = new Entity('Tour_Route');
     app.root.addChild(root);
-    const colour = new Color(0.16, 0.62, 1);
+    const colour = new Color(0.91, 0.42, 0.09);
     const ribbonMaterial = glowMaterial(
         'route-ribbon',
         canvasTexture(app, 'route-arrow', paintArrow(), true),
@@ -115,7 +115,7 @@ export const createRouteView = (app: AppBase) => {
     const beamMaterial = glowMaterial(
         'route-beacon',
         canvasTexture(app, 'route-beam', paintBeam(), false),
-        new Color(1, 0.78, 0.2),
+        new Color(0.96, 0.56, 0.16),
         true
     );
     let ribbon: EntityType | null = null;
@@ -145,6 +145,7 @@ export const createRouteView = (app: AppBase) => {
 
     const offset = new Vec2();
     let time = 0;
+    let beaconAt: Point2 | null = null;
     return {
         /** Shows the ribbon along `points` (from the walker onward) and the beacon at the last point. */
         show(points: readonly Point2[]) {
@@ -191,6 +192,7 @@ export const createRouteView = (app: AppBase) => {
             }
             const end = points[points.length - 1];
             if (end) {
+                beaconAt = [end[0], end[1]];
                 beacon.setPosition(end[0], 0, end[1]);
                 beacon.enabled = true;
             }
@@ -198,26 +200,36 @@ export const createRouteView = (app: AppBase) => {
         /** Beacon only (destination picked, route not drawn). */
         mark(point: Point2 | null) {
             if (!point) {
+                beaconAt = null;
                 beacon.enabled = false;
                 return;
             }
+            beaconAt = [point[0], point[1]];
             beacon.setPosition(point[0], 0, point[1]);
             beacon.enabled = true;
         },
         clear() {
             ribbon?.destroy();
             ribbon = null;
+            beaconAt = null;
             beacon.enabled = false;
         },
-        update(deltaTime: number) {
+        update(deltaTime: number, viewer?: Point2) {
             time += deltaTime;
             // Arrows flow toward the destination.
             offset.set(0, (time * 0.9) % 1);
             ribbonMaterial.emissiveMapOffset = offset;
             ribbonMaterial.opacityMapOffset = offset;
             ribbonMaterial.update();
-            const pulse = 0.85 + Math.sin(time * 3) * 0.15;
-            beacon.setLocalScale(pulse, 1, pulse);
+            if (beaconAt) {
+                // Hide the additive beacon when the visitor is standing right inside it so it never washes out the view.
+                const tooClose = viewer ? Math.hypot(viewer[0] - beaconAt[0], viewer[1] - beaconAt[1]) < 2.4 : false;
+                beacon.enabled = !tooClose;
+                if (beacon.enabled) {
+                    const pulse = 0.85 + Math.sin(time * 3) * 0.15;
+                    beacon.setLocalScale(pulse, 1, pulse);
+                }
+            }
         }
     };
 };

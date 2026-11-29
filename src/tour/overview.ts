@@ -146,11 +146,11 @@ export const createOverview = (
         if (active) event.preventDefault();
     });
 
-    // "You are here": a blue pin over the visitor, only seen from above.
+    // "You are here": a Moonshot orange pin over the visitor, only seen from above.
     const marker = new Entity('Tour_YouAreHere');
     const markerMaterial = new StandardMaterial();
-    markerMaterial.diffuse = new Color(0.1, 0.45, 1);
-    markerMaterial.emissive = new Color(0.08, 0.35, 0.9);
+    markerMaterial.diffuse = new Color(0.91, 0.42, 0.09);
+    markerMaterial.emissive = new Color(0.75, 0.3, 0.05);
     markerMaterial.update();
     const stem = new Entity('stem');
     stem.addComponent('render', { type: 'cylinder', material: markerMaterial, castShadows: false });
