@@ -76,6 +76,7 @@ export const createWalker = (app: AppBase, player: Entity, onTakeover: () => voi
     const stop = () => {
         active = false;
         forward = false;
+        hurry = false;
     };
 
     // A touch on the left joystick is a visitor walking by hand.
@@ -97,16 +98,20 @@ export const createWalker = (app: AppBase, player: Entity, onTakeover: () => voi
             points: route.length,
             installed: !!controller()?._desktopInput?.tourRemapped
         }),
-        /** Walk `points` (the first one is where the visitor stands). */
+        /** Walk `points` (the first one is the nearest walkable cell to where the visitor stands). */
         start(points: readonly Point2[]) {
             install();
             route = points.map((p) => [p[0], p[1]] as Point2);
-            next = Math.min(1, route.length - 1);
-            active = route.length > 1;
-            forward = false;
-            stalled = 0;
             const p = player.getPosition();
             lastPosition = [p.x, p.z];
+            // If the visitor stands slightly off the walkable grid (e.g. tucked in a corner), step onto points[0]
+            // first before turning toward points[1] so we don't scrape or clip the corner wall.
+            const distToStart = route.length ? Math.hypot(route[0][0] - p.x, route[0][1] - p.z) : 0;
+            next = route.length > 1 && distToStart <= PASS ? 1 : 0;
+            active = route.length > 0 && (route.length > 1 || distToStart > ARRIVE);
+            forward = false;
+            hurry = false;
+            stalled = 0;
         },
         stop,
         update(deltaTime: number) {

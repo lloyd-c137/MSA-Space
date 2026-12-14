@@ -596,8 +596,19 @@ const boot = async () => {
         teleportHandler = teleport;
         toggleAutoHandler = () => {
             if (!destination || arrived) return;
-            if (walker.active) walker.stop();
-            else if (route || plan()) walker.start(route!.points);
+            if (walker.active) {
+                walker.stop();
+            } else {
+                if (overview.active) leaveOverview();
+                // Always replan from the visitor's current position so resuming never steers back to an earlier leg.
+                if (!plan()) return;
+                if (route!.length < ARRIVED) {
+                    arrive();
+                    return;
+                }
+                routeView.show(route!.points);
+                walker.start(route!.points);
+            }
             if (tour) {
                 tour.auto = walker.active;
                 pushTour();
